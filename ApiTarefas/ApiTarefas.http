@@ -1,0 +1,132 @@
+@host = http://localhost:5226
+
+### ===== PLANOS =====
+
+### Listar todos os planos
+GET {{host}}/api/Planos
+Accept: application/json
+
+### Buscar um plano pelo Id (já traz os alunos)
+GET {{host}}/api/Planos/1
+Accept: application/json
+
+### Listar os alunos de um plano (relacionamento 1:N)
+GET {{host}}/api/Planos/1/alunos
+Accept: application/json
+
+### Cadastrar um plano
+POST {{host}}/api/Planos
+Content-Type: application/json
+
+{
+  "nome": "Trimestral",
+  "descricao": "Musculação + aulas coletivas",
+  "precoMensal": 89.90,
+  "duracaoEmMeses": 3,
+  "ativo": true
+}
+
+### Atualizar um plano
+PUT {{host}}/api/Planos/1
+Content-Type: application/json
+
+{
+  "nome": "Mensal",
+  "descricao": "Musculação livre",
+  "precoMensal": 109.90,
+  "duracaoEmMeses": 1,
+  "ativo": true
+}
+
+### Remover um plano
+DELETE {{host}}/api/Planos/2
+
+### ===== ALUNOS =====
+
+### Listar todos os alunos
+GET {{host}}/api/Alunos
+Accept: application/json
+
+### Buscar um aluno pelo Id
+GET {{host}}/api/Alunos/1
+Accept: application/json
+
+### Cadastrar um aluno
+POST {{host}}/api/Alunos
+Content-Type: application/json
+
+{
+  "nome": "Carlos",
+  "email": "carlos@email.com",
+  "idade": 30,
+  "planoId": 1
+}
+
+### Atualizar um aluno
+PUT {{host}}/api/Alunos/1
+Content-Type: application/json
+
+{
+  "nome": "Ana Souza",
+  "email": "ana@email.com",
+  "idade": 26,
+  "planoId": 1
+}
+
+### Remover um aluno
+DELETE {{host}}/api/Alunos/2
+
+### ===== TESTES DE ERRO (regras de negócio) =====
+
+### Erro 400: plano com nome repetido
+POST {{host}}/api/Planos
+Content-Type: application/json
+
+{
+  "nome": "Mensal",
+  "descricao": "x",
+  "precoMensal": 50,
+  "duracaoEmMeses": 1,
+  "ativo": true
+}
+
+### Erro 400: duração zero
+POST {{host}}/api/Planos
+Content-Type: application/json
+
+{
+  "nome": "Plano Inválido",
+  "descricao": "x",
+  "precoMensal": 50,
+  "duracaoEmMeses": 0,
+  "ativo": true
+}
+
+### Erro 400: aluno em plano que não existe
+POST {{host}}/api/Alunos
+Content-Type: application/json
+
+{
+  "nome": "Bia",
+  "email": "bia@email.com",
+  "idade": 20,
+  "planoId": 99
+}
+
+### Erro 400: aluno menor de 14 anos
+POST {{host}}/api/Alunos
+Content-Type: application/json
+
+{
+  "nome": "Pedro",
+  "email": "pedro@email.com",
+  "idade": 10,
+  "planoId": 1
+}
+
+### Erro 400: remover plano que tem alunos
+DELETE {{host}}/api/Planos/1
+
+### Erro 404: plano que não existe
+GET {{host}}/api/Planos/999
+Accept: application/json
